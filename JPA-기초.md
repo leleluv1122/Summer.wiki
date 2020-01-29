@@ -1,6 +1,5 @@
 1) Domain Model
   데이터베이스를 설계할 때, 다이어그램으로 데이터베이스에 저장할 정보를 설계한다. 이런 설계 작업의 결과물을 모델이라고 부른다. 즉 데이터베이스 설계 작업에서 작성된 ER 다이어그램도 모델이다. 도메인 모델은 ER 다이어그램과 매우 유사하다. 그렇지만 보통 도메인 모델은 UML 다이어그램으로 작성된다.
-도메인 모델에서 도메인 단어의 뜻은, '업무', '분야','영역' 이라고 이해하면 된다. 예를 들어 대학교 학사정보 시스템의 도메인은, 대학교 학사 업무 영역이다. 대학교 학사 업무 영역에는 다음과 같은 개념이 포함된다. 과목, 강좌, 분반, 학기, 수강, 학점, 담당교수, 휴학, 재수강 등 대학교 학사정보 시스템을 개발하려면 먼저 대학교 학사 업무에 대한 깊이있는 이해가 필요하다. 대학교 학사 업무를 정확하게 이해하기 위해서, 이 업무 분야에 포함된 개념들을 정리하고, 그 개념들 사이의 관계를 정리해야 한다. 보통 UML 다이어그램을 그리면서 개념과 관계를 정리한다. 이렇게 만들어진 UML 다이어그램이 대학교 학사 업무에 대한 도메인 모델이다. 도메인 모델의 내용은, 데이터베이스 설계할 때 만들어지는 ER 다이어그램의 내용과 매우 유사하다. 다이어그램 표기법만 다른 것이라고 봐도 좋다. 도메인 모델 UML 다이어그램이 작성되면, 이것으로부터 데이터베이스 스키마가 만들어진다. 그리고, 도메인 모델의 객체와 그들간의 관계가 그대로 JPA Entity 클래스로 구현된다. JPA Entity 클래스에서 Entity 의 의미는, ER 다이어그램의 Entity 와 같은 의미이다.
 
 
 2) JPA Repository 기본 Method (Spring JPA가 자동구현 메소드)
@@ -63,7 +62,7 @@ public class StudentController {
  ex)
 public String update(@RequestBody Student student) {
       ...
-   }
+}
 
 
 8) Request Method
@@ -77,16 +76,16 @@ REST API서비스를 구현할 때, request method들을 전부 잘 활용하는
 
 9) REST API URL 패턴
  - query string 사용하지 않기
- 안좋은 예:
+ Bad ex:
    http://localhost:8080/studentServer/api/student?id=3
- 좋은 예:
+ Good ex:
    http://localhost:8080/studentServer/api/student/3
    Request Method = GET
 
  - 동사 사용하지 않기
- 안좋은 예:
+ Bad ex:
    http://:8080/studentServer/studentDelete?id=3
- 좋은 예:
+ Good ex:
    http://localhost:8080/studentServer/api/student/3
    Request Method = DELETE
 
