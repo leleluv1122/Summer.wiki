@@ -32,7 +32,6 @@ public class Department {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     int id;
     String name;
-
     @OneToMany(mappedBy="department")
     List<Employee> employees;
 `
