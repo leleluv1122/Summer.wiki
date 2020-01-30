@@ -74,3 +74,8 @@ department테이블의 레코드를 조회할 때의 절차
 @OneToOne(fetch = FetchType.EAGER)
 `
 
+
+`
+@JsonIgnore
+`
+JSON 포맷으로 변환될 때, 붙인변수는 생략된다.
