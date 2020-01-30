@@ -32,6 +32,9 @@ boolean            exists(int id);
  - 그 클래스의 객체를 한 개 자동 생성해 준다.
  - 생성된 객체를 `@Autowired StudentRepository studentRepository;` 멤버 변수에 자동으로 대입해 준다.
 
+## 5) 쿼리 메소드 자동 구현
+ Spring Data JPA는 JPA reponsitory 기본 메소드 뿐만 아니라, reponsitory 인터페이스에 선언된 다른 메소드들도 자동으로 구현해준다.
+
 ex)
 ```java
 public interface StudentRepository extends JpaRepository<Student, Integer>  {
