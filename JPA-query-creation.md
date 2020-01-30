@@ -1,0 +1,57 @@
+## 1) 표준 API
+ Java 언어를 배운다는 것은, 먼저 Java 문법을 배우고, 그 다음 Java 표준 라이브러리의 클래스들을 배우는 것을 말한다. 라이브러리의 API 라는 것은, 그 라이브러리의 public 클래스 목록과 public 메소드 목록을 말한다. 두 라이브러리의 public 클래스 목록과 public 메소드 목록이 동일하면, 그 두 라이브러리의 사용법도 동일하다. 라이브러리들의 사용법을 통일하려면, 그 라이브러리들의 API를 통일해야 한다. 이렇게 사용법이 통일된 라이브러리들의 API를 표준 API 라고 부른다. 표준 API의  존재 이유는, 여러 라이브러리들의 사용법을 통일하는 것이다
+
+
+## 2) JPA와 Hibernate
+ JPA(Java Persistence API)는 ORM기술의 하나이다. Java Persistence = Java 객체를 DB에 저장하거나, DB 데이터를 Java 객체로 조회하는 기술 JPA = Java Perssitence API = Java Persistence를 구현한 라이브러리에 대한 표준 API JPA는 표준 API일 뿐, 제품은 아니다. 
+ JPA는 Java Persistence 기능을 구현한 라이브러리들의 API를 통일하기 위해 만든 표준 API 이다. 표준 API = 라이브러리의 public 클래스 목록 + public 메소드 목록 JPA 표준 API를 구현한 대표적인 오픈소스 라이브러리 = Hibernate 를 사용하게 될 것이다.
+
+## 3) Spring Data JPA
+ Spring Data는 Spring 프로젝트에서 사용되는 데이터베이스 라이브러리 개발 프로젝트이다. http://projects.spring.io/spring-data/
+ Spring Data 라이브러리에는 JDBC 데이터베이스 프로그래밍을 편하게 할 수 있도록 도와주는 클래스들이 포함되어있다. 이 클래스들의 그룹을 Spring Data JPA라고 부른다. 하지만 mybatis는 지원하지 않는다.
+ 사용하고있는 JPARepository 인터페이스는 JPA에 포함된 것이 아니고 Spring Data JPA에 포함되어 있다.
+
+## 4) JPA Repository 기본 메소드
+ StudentRepository 인터페이스에는 아래 메소드가 기본적으로 포함되어 있다.
+```
+Optional<Student>  findById (int id);
+List<Student>      findAll();
+Student            save(Student student);
+void               delete(Student student);
+boolean            exists(int id);
+```
+ - findById: Student 테이블에서 기본키로 레코드 한 개를 조회하여 리턴한다. 리턴 타입은 `Option<Student>`
+ - findAll: Student 테이블의 전체 레코드를 조회하여 리턴한다.
+ - save: 파라미터 객체 student 를 Student 테이블에 저장한다. student 객체의 id 값이 0이면 INSERT 하고, id 값에 해당하는 레코드가 있으면 UPDATE 한다.
+ - delete: student 객체의 id 값과 일치하는 레코드를 Student 테이블에서 삭제한다.
+ - exists: id값과 일치하는 레코드가 Student 테이블에 있으면 true를 리턴한다
+
+우리가 JPARepository 인터페이스를 상속하여 StudentRepository 인터페이스를 정의하면, Spring Data JPA가 다음과 같은 일들을 자동으로 해준다. 
+ - StudentRepository 인터페이스를 구현한 클래스를 자동으로 구현한다.
+ - 그 클래스에, JPA repository 기본 메소드(findByID, findAll, save, delete, exists)를 구현해 준다.
+ - 그 클래스의 객체를 한 개 자동 생성해 준다.
+ - 생성된 객체를 `@Autowired StudentRepository studentRepository;` 멤버 변수에 자동으로 대입해 준다.
+
+ex)
+```java
+public interface StudentRepository extends JpaRepository<Student, Integer>  {
+
+    List<Student> findByName(String name);
+    List<Student> findByStudentNo(String studentNo);
+    List<Student> findByNameStartsWith(String name);
+    List<Student> findByDepartmentName(String name);
+    List<Student> findByDepartmentNameStartsWith(String name);
+
+    List<Student> findAllByOrderByName();
+    List<Student> findAllByOrderByNameDesc();
+    List<Student> findByDepartmentIdOrderByNameDesc(int id);
+}
+```
+
+위 메소드 이름에서 Name, StudentNo, Name은 Student 엔터티 클래스의 속성 이름이다. DepartmentName과 DepartmentId의 Name과 Id는 Department 엔터티 클래스의 속성 이름이다. 외래키로 조인된것이다. 조인된 테이블의 속성임을 명시적으로 표시하기위해 밑에와 같이 _문자를 넣어서 표현하기도한다.
+```java
+List<Student> findByDepartment_Name(String name);
+List<Student> findByDepartment_NameStartWith(String name);
+List<Student> findByDepartment_IdOrderByNameDesc(int id);
+```
+
