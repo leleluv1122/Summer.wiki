@@ -4,7 +4,7 @@
 
 - @ManyToOne 어노테이션
 
-`
+```
 @Entity
 public class Employee {
     @Id
@@ -16,7 +16,7 @@ public class Employee {
     @JoinColumn(name = "departmentId")
     Department department;
 }
-`
+```
 
 직원(employee) 여러명이 부서(department) 한개에 소속된다. 즉 employee는 여러개, department는 한개이다. 소속 부서를 의미하는 department멤버 변수는 department 객체 한개이다. 여기서 departmentId는 외래키로 표현된다.
 
@@ -26,7 +26,7 @@ public class Employee {
  구현은 필수가 아니고 선택이다.
 - @OneToMany 어노테이션
 
-`
+```
 @Entity
 public class Department {
     @Id
@@ -36,7 +36,7 @@ public class Department {
     @OneToMany(mappedBy="department")
     List<Employee> employees;
 }
-`
+```
 
 mappedBy="department"에서 department는 Employee 엔터티 클래스에서 @JoinColumn 어노테이션이 붙은 멤버 변수를 가리킨다. 
 department테이블의 레코드를 조회할 때의 절차
@@ -66,15 +66,15 @@ department테이블의 레코드를 조회할 때의 절차
 
  - 정책 설정
 
-`
+``
 @ManytoOne(fetch = FetchType.EAGER)
-`
-`
+``
+``
 @OneToMany(fetch = FetchType.LAZY)
-`
-`
+``
+``
 @OneToOne(fetch = FetchType.EAGER)
-`
+``
 
 
 `
