@@ -241,3 +241,71 @@ public String edit3(Model model, Data data) {
     <button type="submit" class="btn btn-primary">Submit</button>
 </form:form>
 ```
+
+## 4) Edit4
+### 1) ColorOption.java
+```java
+public class ColorOption {
+    int id;
+    String name;
+
+    public ColorOption(int id, String name) {
+        super();
+        this.id = id;
+        this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+```
+
+### 2) Controller
+```java
+    static final ColorOption[] colorOptions = new ColorOption[] {
+            new ColorOption(1, "빨강"), new ColorOption(2, "노랑"), new ColorOption(3, "파랑") };
+
+    // edit3
+    @RequestMapping(value="/form1/edit4", method=RequestMethod.GET)
+    public String edit4(Model model) {
+        model.addAttribute("data", new Data());
+        model.addAttribute("colorOptions", colorOptions);
+        return "edit3";
+    }
+
+    @RequestMapping(value="/form1/edit4", method=RequestMethod.POST)
+    public String edit4(Model model, Data data) {
+        model.addAttribute("colorOptions", colorOptions);
+        System.out.printf("제목: %s. 색: %d\n", data.getTitle(), data.getColor());
+        return "edit3";
+    }
+```
+
+### 3) edit4.jsp
+```jsp
+<form:form method="post" modelAttribute="data">
+    <div class="form-group">
+      <label>제목:</label>
+      <form:input path="title" class="form-control"/>
+    </div>
+    <div class="form-group">
+    <label>색:</label>
+      <form:select path="color" items="${colorOptions}" itemValue="id" itemLabel="name" />
+    </div>
+    <hr />
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form:form>
+```
