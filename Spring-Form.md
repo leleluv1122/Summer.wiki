@@ -12,7 +12,11 @@ public String edit1(Model model, @RequestParam("title") String title,
 
  - 서버의 액션 메소드에서 서버의 뷰로 전달되는 데이터
    * 액션 메소드의 파라미터 변수에 Model 클래스 객체가 선언되어 있다.
-    ex) public String edit(Model model {
+
+    ex) 
+```java
+public String edit(Model model {
+```
 
    * 이 model 객체에 데이터를 채운다
 ```java
