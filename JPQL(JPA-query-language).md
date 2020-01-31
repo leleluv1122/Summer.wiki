@@ -181,3 +181,36 @@ void deleteByDepartmentName(String departmentName);
 void deleteByDepartmentId(int departmentId);
 ```
 
+## 8) 실제 예제
+ - find 메소드를 호출하면 @Query(...) 어노테이션의 JPQL 명령이 실행되고 조회 결과가 리턴된다.
+```java
+    @Query("SELECT s FROM Student s ORDER BY name")
+    List<Student> findStudents();
+```
+
+ - JPQL에서 ?1 ?2 부분은 각각 메소드 첫째 파라미터와 둘째 파라미터를 의미한다. studentNo 파라미터 값이 ?1부분에, name 파라미터 값이 ?2 부분에 삽입되어 실행된다.
+
+```java
+    @Query("SELECT s FROM Student s WHERE s.department.id = ?1")
+    List<Student> findStudentsByDepartmentId(int departmentId);
+```
+
+```java
+    @Query("SELECT s FROM Student s WHERE s.studentNo = ?1 OR s.name = ?2")
+    List<Student> findStudentsByStudentNoOrName(String studentNo, String name);
+```
+
+ - JPQL에서 :studentNo :name 부분에 파라미터 값이 삽입되어 실행된다. studentNo 파라미터 값이 :studentNo 부분에, name 파라미터 값이 :name 부분에 삽입되어 실행된다.
+
+```java
+    @Query("SELECT s FROM Student s WHERE s.studentNo = :studentNo OR s.name = :name")
+    List<Student> findStudentsByStudentNoOrName2(@Param("studentNo") String studentNo, @Param("name") String name);
+```
+
+ - UPDATE / DELETE 명령인 경우에 @Modifying(clearAutomatically = true) 어노테이션을 반드시 붙여야 한다.
+```java
+    @Modifying(clearAutomatically = true)
+    @Query("UPDATE Student s SET name = :name WHERE id = :id")
+    void updateStudentName(@Param("id") int id, @Param("name") String name);
+}
+```
