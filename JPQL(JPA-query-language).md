@@ -118,3 +118,45 @@ GROUP BY r.course
 
 ## 6) JPQL 함수
   JPQL 명령에서 사용할 수 있는 함수
+
+```sql
+ABS(number)		절대값을 리턴한다
+
+CONCAT(s1, s2)		두 문자열을 연결하여 리턴한다
+
+CURRENT_DATE()		현재 날짜를 리턴
+
+CURRENT_TIME()		현재 시각을 리턴
+
+CURRENT_TIMESTAMP()	현재 날짜 시각을 리턴
+
+INDEX(identification variable)	identification variable이 참조하는 엔터티의, 컬렉션(collection)에서 인덱스를 리턴
+
+LENGTH(string)		문자열 길이를 리턴
+
+LOCATE(s1, s2 [, start]) s2 문자열에서 s1 문자열의 위치를 리턴한다. 
+			start 값이 주어졌으면 start 위치부터 찾기 시작한다. 
+			start1 문자열이 start2 문자열의 시작 부분과 일치하면 1을 리턴한다. 			
+			일치하는 부분이 없으면 0을 리턴한다.
+
+LOWER(string)	문자열을 소문자로 변환하여 리턴한다.
+
+MOD(number1, number2)	number1을 number2로 나눈 나머지를 리턴한다.
+
+SIZE(collection)	컬렉션(collection)의 크기를 리턴한다. 컬렉션에 포함된 객체의 수를 리턴.
+
+SQRT(number)	제곱근을 리턴한다.
+
+SUBSTRING(string, start, end)	부분 문자열을 리턴한다.
+
+UPPER(string)	문자열을 대문자로 변환하여 리턴한다.
+
+TRIM(LEADING FROM string)	문자열 앞 부분의 공백을 제거하고 리턴한다.
+
+TRIM(TRAILING FROM string)	문자열 뒷 부분의 공백을 제거하고 리턴한다.
+
+TRIM(BOTH FROM string)	문자열 앞 뒤의 공백을 제거하고 리턴한다.
+
+TRIM(string)	문자열 앞 뒤의 공백을 제거하고 리턴한다.
+
+```
