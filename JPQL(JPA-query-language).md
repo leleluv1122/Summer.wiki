@@ -160,3 +160,24 @@ TRIM(BOTH FROM string)	문자열 앞 뒤의 공백을 제거하고 리턴한다.
 TRIM(string)	문자열 앞 뒤의 공백을 제거하고 리턴한다.
 
 ```
+
+## 7) UPDEATE / DELETE
+ SELECT 뿐만 아니라, UPDATE, DELETE 명령도 구현할 수 있다. JPA Repository의 기본 메소드 save 가 충분하기 때문에, INSERT 명령은 필요 없다. 그래서 JPQL 에 INSERT 명령은 없다.
+
+ JPA repository 메소드 이름이 정해진 규칙에 맞으면, 메소드를 자동으로 구현해주는 query create 기능이 충분하기 때문에, DELETE 명령을 사용할 일도 거의 없다. JPQL query를 직접 구현해야 하는 경우는, 대부분 SELECT, UPDATE 명령이다. 
+레코드의 필드 몇 개만 업데이트 하면 될 때, JPA Repository의 기본 메소드 save 는 불편하다.
+
+ save 메소드는 업데이트 할 때, 기본 키를 제외하고 모든 필드 값을 전부 저장하기 때문이다. 이런 때 JPQL UPDATE 명령을 사용한다. WHERE 절의 조건에 일치하는 레코드들을 일괄 업데이트 할 때도 JPQL UPDATE 명령이 편리하다.
+
+ - Query creation Method의 Example★
+ 
+ 이 메소드들의 이름이 JPA query creation 규칙에 맞기 때문에, 메소드가 자동으로 구현된다.
+```java
+void delete(int id);
+void deleteByName(String name);
+void deleteByStudentNo(String studentNo);
+void deleteByNameOrStudentNo(String name, String studentNo);
+void deleteByDepartmentName(String departmentName);
+void deleteByDepartmentId(int departmentId);
+```
+
