@@ -35,3 +35,59 @@ model.addAttribute("color", color);
 </select>
 ```
  출력된 데이터와 태그들이 웹브라우저로 전송된다.
+
+### 1) Edit1
+ - Controller
+```java
+@Controller
+public class Form1Controller {
+
+    // 첫 페이지
+    @RequestMapping("/")
+    public String index(Model model) {
+        return "index";
+    }
+
+    // edit1
+    @RequestMapping(value="/form1/edit1", method=RequestMethod.GET)
+    public String edit1(Model model) {
+        return "edit1";
+    }
+
+    @RequestMapping(value="/form1/edit1", method=RequestMethod.POST)
+    public String edit1(Model model, @RequestParam("title") String title,
+                                     @RequestParam("color") int color) {
+        model.addAttribute("title", title);
+        model.addAttribute("color", color);
+        System.out.printf("제목: %s. 색: %d\n", title, color);
+        return "edit1";
+    }
+}
+
+```
+ - view
+```jsp
+<body>
+	<div class="container">
+		<h1>edit1</h1>
+		<hr />
+		<form method="post">
+			<div class="form-group">
+				<label>제목:</label> <input type="text" name="title"
+					value="${ title }" class="form-control" />
+			</div>
+			<div class="form-group">
+				<label>색:</label> <select name="color" class="form-control">
+					<option value="1" ${color == 1 ? "selected" : ""}>빨강</option>
+					<option value="2" ${color == 2 ? "selected" : ""}>노랑</option>
+					<option value="3" ${color == 3 ? "selected" : ""}>파랑</option>
+				</select>
+			</div>
+			<hr />
+			<button type="submit" class="btn btn-primary">Submit</button>
+		</form>
+
+	</div>
+</body>
+```
+
