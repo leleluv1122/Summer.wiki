@@ -73,3 +73,48 @@ SELECT r.course.name
 FROM Registration r
 WHERE r.student.studentNo = '200032010'
 ```
+
+## 4) JPQL 예제
+```sql
+SELECT s
+FROM Department d JOIN d.students s
+WHERE d.id = 1
+
+SELECT s.studentNo, s.name, d.name
+FROM Department d JOIN d.students s
+WHERE d.id = 1
+
+SELECT r.course.name
+FROM Student s JOIN s.registrations r
+WHERE s.id = 1
+
+SELECT s
+FROM Student s
+WHERE SIZE(s.registrations) > 5  //수강 강좌의 수가 5를 초괴하는 학생목록
+
+SELECT s
+FROM Student s
+WHERE SIZE(s.registrations) = 0  //s.registrations IS EMPTY
+
+SELECT s
+FROM Student s
+WHERE EXISTS (SELECT r.course
+              FROM s.registrations r
+              WHERE r.course.professor.name = '김국어') //'김국어' 교수의 과목을 하나라도 수강하는 학생
+```
+
+## 5) Group by
+```sql
+학과별 학생 수
+SELECT s.department, COUNT(s)
+FROM Student s
+GROUP BY s.department
+
+강좌별 학생 수
+SELECT r.course.name, COUNT(r.student)
+FROM Registration r
+GROUP BY r.course
+```
+
+## 6) JPQL 함수
+  JPQL 명령에서 사용할 수 있는 함수
