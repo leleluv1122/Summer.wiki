@@ -1,4 +1,4 @@
-## 1) 기초
+# 1) 기초
  - 웹브라우저의 입력 폼에 입력된 데이터 -> 서버의 액션 메소드
    * 사용자가 입력 폼에 데이털ㄹ 입력하고 submit 버튼을 누르면, 입력된 데이터가 서버에 전송된다.
    * 서버에 전송된 데이터는, 서버의 액션 메소드의 파라미터 변수에 채워져 전달된다.
@@ -36,7 +36,7 @@ model.addAttribute("color", color);
 ```
  출력된 데이터와 태그들이 웹브라우저로 전송된다.
 
-### 1) Edit1
+## 1) Edit1
  - Controller
 ```java
 @Controller
@@ -91,3 +91,14 @@ public class Form1Controller {
 </body>
 ```
 
+## 2) Edit2
+
+### 1) 개요
+ - 웹브라우저의 입력 폼에 입력된 데이터 -> 서버의 액션 메소드
+   * 사용자가 입력 폼에 데이터를 입력하고 submit 버튼을 누르면, 입력된 데이터가 서버에 전송된다.
+   * 서버에 전송된 데이터는, 서버의 액션 메소드의 파라미터 변수에 채워져 전달된다.
+   * 액션 메소드의 파라미터 객체를 사용하여 request parameter 데이터 받기
+```java
+@RequestMapping(value="/form1/edit2", method=RequestMethod.POST)
+    public String edit2(Model model, Data data) { ~~~ }
+```
