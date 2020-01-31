@@ -4,7 +4,7 @@
 
 - @ManyToOne 어노테이션
 
-```
+```java
 @Entity
 public class Employee {
     @Id
@@ -26,7 +26,7 @@ public class Employee {
  구현은 필수가 아니고 선택이다.
 - @OneToMany 어노테이션
 
-```
+```java
 @Entity
 public class Department {
     @Id
@@ -66,20 +66,20 @@ department테이블의 레코드를 조회할 때의 절차
 
  - 정책 설정
 
-``
+```java
 @ManytoOne(fetch = FetchType.EAGER)
-``
-``
+```
+```java
 @OneToMany(fetch = FetchType.LAZY)
-``
-``
+```
+```java
 @OneToOne(fetch = FetchType.EAGER)
-``
+```
 
 
-`
+```
 @JsonIgnore
-`
+```
 JSON 포맷으로 변환될 때, @JsonIgnore을 붙인 변수는 생략된다.
 
 
