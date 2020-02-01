@@ -95,3 +95,41 @@ public String studnetEdit(Model model) {
   return "studentEdit";
 }
 ```
+ 코드에서 student 객체는 model 객체에 채워져서 studentEdit.jsp 뷰에 전달된다. 이런 용도로 사용되는 클래스를 모델 클래스라고 부른다
+
+ spring form validation 규칙을 설정하기 위한 어노테이션은 모델 클래스에 추가해야 한다. (@NotEmpty, @Size 등)
+```java
+public class Student {
+  @NotEmpty
+  @Size(min=9, max=12)
+  String studentNumber;
+
+  @NotEmpty
+  @Size(min=2)
+  String name;
+```
+
+## 3) 엔터티 클래스
+JPA 프로그래밍에서 구현하게 되는, @Entity 어노테이션이 붙은 클래스를 엔터티 클래스라고 부른다.
+```java
+@Entity
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    int id;
+
+    @ManyToOne
+    @JoinColumn(name = "departmentId")
+    Department department;
+```
+ 엔터티 객체는 JPA Repository의 조회 결과 데이터를 리턴할 때 사용되는 객체이다.
+```java 
+Student student = studentRepository.findByStudentNumber("201132055");
+```
+
+ JPA Repository의 save 메소드를 호출하여 데이터를 저장할 때도 엔터티 객체를 사용한다.
+```java
+studentRepository.save(student); 
+```
+
+
