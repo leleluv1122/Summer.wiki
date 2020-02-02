@@ -180,3 +180,66 @@ JPA 어노테이션을 붙어야할 엔터티 클래스를 (Student 클래스)
 ```
 컨트롤러 클래스 -> 서비스 클래스 -> DAO 클래스
 ```
+
+# 2) validation message
+## 1) Properties Editor 설치
+ 메뉴: Help - Install New Software - http://propedit.sourceforge.jp/eclipse/updates 설치
+## 2) ValidationMessages.properties 생성
+ src/main/resources/ValidationMessages.properties 파일 생성
+```java
+javax.validation.constraints.Size.message=크기가 {min} 이상 {max} 이하이어야 합니다.
+javax.validation.constraints.Email.message=이메일 주소가 바르지 않습니다.
+javax.validation.constraints.NotEmpty.message=필수 입력항목입니다. 
+```
+
+위 파일의 내용 중에서
+javax.validation.constraints.Size 부분은 @Size 어노테이션 클래스의 경로명
+javax.validation.constraints.Email 부분은 @Email 어노테이션 클래스의 경로명
+javax.validation.constraints.NotEmpty 부분은 @NotEmpty 어노테이션 클래스의 경로명
+
+어노테이션 클래스의 전체 경로명은
+UserRegistrationModel.java 파일에서 import 문장에서 확인할 수 있다.
+```java
+import javax.validation.constraints.Size;
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotEmpty;
+```
+ 
+위 파일의 내용 중에서 {min} {max} 부분은 @Size(min=3, max=12) 어노테이션에서 min 값과 max 값에 해당한다.
+
+ex)
+
+```java
+@Max(10) 
+int amount;
+```
+
+```java
+javax.validation.constraints.Max.message={value} 이하이어야 합니다.
+```
+
+# 3) 개별 항목에 대한 에러 메시지 등록
+## 1) message 애트리뷰트
+ 어떤 항목의 @NotEmpty 에러 메시지를 다른 것으로 바꾸려면, 이 어노테이션에 message 애트리뷰트 값으로 에러 메시지를 등록하면 된다
+
+ex)
+```java
+@NotEmpty
+@Size(min=6, max=12)
+@Min(1)
+```
+위 어노테이션들에 message 애트리뷰트 값을 추가하면 다음과 같다.
+```java
+@NotEmpty(message="학번을 입력하세요")
+@Size(min=6, max=12, message="6 자리 이상 12 자리 이하이어야 합니다.")
+@Min(value=1, message="양의 정수를 입력하세요")
+```
+
+
+@Min(1)
+위와 같이 값이 한 개인 어노테이션에서 그 값 한 개인 애트리뷰트 이름은 value 이다. 애트리뷰트 값이 한 개 뿐일 때, value 이름을 생략할 수 있기 때문에 @Min(1) 도 가능하고 @Min(value=1) 도 가능하다.
+
+그런데 값이 여러 개일 때는 애트리뷰트 이름을 생략할 수 없기 때문에 @Min(value=1, message="양의 정수를 입력하세요") 이렇게 적어야 한다.
+
+예를 들어 @RequestMapping("list") 도 가능하고 @RequestMapping(value="list") 도 가능하다. 그런데 @RequestMapping(value="save", method=RequestMethod.POST) 의 경우에 애트리뷰트 이름을 생략할 수 없다.
+
