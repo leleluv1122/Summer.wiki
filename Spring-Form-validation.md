@@ -243,3 +243,32 @@ ex)
 
 예를 들어 @RequestMapping("list") 도 가능하고 @RequestMapping(value="list") 도 가능하다. 그런데 @RequestMapping(value="save", method=RequestMethod.POST) 의 경우에 애트리뷰트 이름을 생략할 수 없다.
 
+# 3) 로직 에러 처리하기
+## 1) 개념
+ - 로직 에러 처리하기 절차
+```
+(1) spring form validation 에러가 있다면, 회원 가입 뷰 이름을 리턴한다. 
+    회원 가입 뷰 이름이 리턴되면, 웹브라우저 창에 회원 가입 화면이 다시 출력된다.
+(2) 입력된 두 비밀번호가 일치하는지 검사한다.
+(3) 일치하지 않으면 비밀번호 불일치 에러이다.
+  (3-1) bindingResult 객체에 비밀번호 불일치 에러 메시지를 등록한다.
+  (3-2) 회원 가입 뷰 이름을 리턴한다.
+(4) 입력된 사용자 아이디로 DB 의 사용자 테이블에서 조회한다.
+(5) 조회 결과가 null 이 아니면, 사용자 아이디 중복 에러이다.
+  (5-1) bindingResult 객체에 사용자 아이디 중복 에러 메시지를 등록한다.
+  (5-2) 회원 가입 뷰 이름을 리턴한다.
+```
+
+ - BindingResult 객체에 에러 메시지 등록하기
+```java
+bindingResult.rejectValue("passwd2", null, "비밀번호가 일치하지 않습니다.");
+```
+
+ rejectValue 메소드를 호출하여 에러 메시지를 등록한다.
+
+     - 첫째 파라미터: 에러가 발생한 멤버 변수 이름이다.
+     - 셋째 파라미터: 에러 메시지이다.
+
+ bindingResult 에 위 에러 메시지가 등록되면, 아래 태그에 그 에러 메시지가 출력된다.
+   <form:errors path="passwd2" class="error" />
+
