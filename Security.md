@@ -112,3 +112,25 @@ Spring 3 버전은 XML 설정 파일과 @어노테이션 설정을 사용한다.
 
  - Spring 설정과 Spring Boot
    Spring 4 버전은 Spring Boot 기능을 사용한다. Spring Boot 기능은, Spring 설정의 디폴트 값을 제공해 주기 위한 기능이다. 많은 경우에 Spring Boot 가 제공하는 디폴트 설정 값이 충분하기 때문에, 따로 설정할 내용이 많이 줄어든다.
+
+### 6) RequestMapping
+ 액션 메소드에 여러 URL을 설정할 수 있다.
+
+```java
+@RequestMapping({"/", "guest/index"})
+public String index() {
+    return "guest/index";
+}
+```
+ 이 액션 메소드에는, "/" URL과 "guest/index" URL 이 설정되어 있다.
+
+  http://localhost:8080/security1/  URL이 요청되었을 때에도
+  http://localhost:8080/security1/guest/index  URL이 요청되었을 때도 
+  이 액션 메소드가 실행되게 된다.
+
+## 2. Security1 프로젝트
+### 1) student1 데이터베이스
+ - user 테이블
+   * userId : 로그인 아이디
+   * password : 비밀번호 / MD5암호화 알고리즘으로 암호화 되어있다. 예제의 password값은 test123이다.
+   * userType : 사용자 유형 (관리자, 교수, 학생)
