@@ -129,8 +129,19 @@ public String index() {
   이 액션 메소드가 실행되게 된다.
 
 ## 2. Security1 프로젝트
-### 1) student1 데이터베이스
+### 1) student1 데이터베이스 + JPA Entity 클래스 구현
  - user 테이블
    * userId : 로그인 아이디
    * password : 비밀번호 / MD5암호화 알고리즘으로 암호화 되어있다. 예제의 password값은 test123이다.
    * userType : 사용자 유형 (관리자, 교수, 학생)
+
+### 2) Repository 클래스 구현
+```java
+ User findOneByLoginId(String loginId);
+```
+ User 테이블에서 loginId 필드로 레코드를 조회하는 메소드 / loginId로 조회한 레코드가 2개 이상이면 에러가 발생한다. 오류발생을 막으려면 loginId 필드에 unique index를 생성하면 된다.
+
+### 3) Utility 클래스
+ 어느 한 프로젝트에서만 사용되는 기능이 아니고, 여러 프로젝트에서 공통으로 사용될 수 있는 범용 기능을 구현한 클래스를 유틸리티 클래스라고 한다.
+
+ 비밀번호 암호화, 주민등록번호 암호화, 검사 토큰 암호화 등 여러 분야에서 암호화/복호화 기능이 필요하다. 이 기능을 유틸리티 클래스에 모아서 구현하는 것이 바람직하다.
